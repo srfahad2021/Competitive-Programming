@@ -29,8 +29,7 @@ void dfs(int v, int p = -1) {
             low[v] = min(low[v], low[to]);
             if (low[to] > tin[v]){
                 // the edge (v, to) is a bridge 
-                cal_ans(n - sub[to], sub[to]);
-                // cout << "! " << sub[v] << " " << sub[to] << nl; 
+                //************************* */
             }
             sub[v] += sub[to];
                 
