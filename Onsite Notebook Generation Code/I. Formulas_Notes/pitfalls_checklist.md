@@ -1,0 +1,14 @@
+# Contest checklist
+- Read constraints: n, sum of n over tests, time/memory. Choose ll vs int. 1e9*1e9 overflows int -> use ll or __int128.
+- Negative modulo: ((x % m) + m) % m. Don't subtract mod values without + MOD.
+- Reset ALL globals/arrays per test case (adjacency lists, dp, dsu, counters, answers).
+- Array sizes: +5; segment tree 4n; sparse table log; recursion depth (ulimit -s unlimited or iterative).
+- 0/1 indexing consistency (BIT 1-indexed, SegTree [l,r), Lazy [l,r] inclusive!).
+- Never use endl in loops (use '\n'); use fast IO; no mixing scanf/cin after sync_with_stdio(0).
+- Floating: eps, use long double, print with fixed << setprecision(k); avoid == on doubles; -0.0 output.
+- sort comparator must be strict weak order (use < not <=). Don't erase while iterating.
+- Multi-edges / self loops / disconnected graph / n=1 / empty input / all equal / max values.
+- unordered_map hacks: use custom_hash or gp_hash_table / sort instead.
+- Check brute force on small cases (stress.sh) before long debugging. Print debug with dbg() under -DLOCAL.
+- Submit when: sample passes, edge cases thought, TLE estimate ~ 1e8 simple ops/sec.
+- If WA: re-read statement, check overflow, uninitialized vars, reset between tests, indexing.

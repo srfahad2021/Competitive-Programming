@@ -1,0 +1,172 @@
+\begin{center}
+    \underline{\textbf{\large Counting}}
+\end{center}
+\begin{itemize}
+  \item $\C{n}{k}=\C{n}{n-k}$; \quad $\C{n}{k}+\C{n}{k+1}=\C{n+1}{k+1}$; \quad $k\C{n}{k}=n\C{n-1}{k-1}$
+  \item \textbf{Hockey stick:} $\displaystyle\sum_{i=0}^{k}\C{n+i}{i}=\C{n+k+1}{k}$
+  \item \textbf{Vandermonde:} $\displaystyle\sum_{i}\C{m}{i}\C{n}{k-i}=\C{m+n}{k}$
+  \item $\displaystyle\sum_{k}\C{n}{k}=2^n$; \quad even-index sum $=$ odd-index sum $=2^{n-1}$; \quad $\displaystyle\sum_k k\C{n}{k}=n\,2^{n-1}$
+  \item $\displaystyle\sum_{k\le n/2}\C{n-k}{k}=\Fib(n+1)$
+  \item \textbf{Stars \& bars:} $x_1+\dots+x_r=n$
+    \begin{itemize}
+      \item $x_i\ge 0$: $\C{n+r-1}{r-1}$
+      \item $x_i\ge 1$: $\C{n-1}{r-1}$
+      \item $x_i\ge b$: $\C{n-rb+r-1}{r-1}$
+    \end{itemize}
+  \item \textbf{Catalan:}
+    $C_n=\dfrac{1}{n+1}\C{2n}{n}=\C{2n}{n}-\C{2n}{n+1}$; \quad
+    $C_n=\dfrac{4n-2}{n+1}\,C_{n-1}$
+    \begin{itemize}
+      \item $1,1,2,5,14,42,132,429,1430,4862,16796$
+      \item Counts: Dyck paths, balanced parentheses, binary trees ($n$ nodes), triangulations of an $(n+2)$-gon
+    \end{itemize}
+  \item \textbf{Ballot:} $A$ gets $a$ votes, $B$ gets $b<a$ votes, $A$ strictly ahead always:
+    $\dfrac{a-b}{a+b}\C{a+b}{a}$
+  \item Paths from $(0,0)$ to $(n,m)$ not crossing below the diagonal ($n\ge m$):
+    $\C{n+m}{m}-\C{n+m}{m-1}$ \quad (reflection principle)
+  \item \textbf{Derangements:} $D_n=(n-1)(D_{n-1}+D_{n-2})$: $1,0,1,2,9,44,265,1854,14833$
+  \item \textbf{Bell numbers:} $1,1,2,5,15,52,203,877,4140,21147$
+  \item \textbf{Surjections} $n\to k$: $\displaystyle\sum_{i}(-1)^i\C{k}{i}(k-i)^n=k!\,S_2(n,k)$
+  \item \textbf{Burnside:} $\#\text{orbits}=\dfrac{1}{|G|}\displaystyle\sum_{g\in G}\mathrm{fix}(g)$
+  \item \textbf{Necklaces (rotations):} $\dfrac{1}{n}\displaystyle\sum_{d\mid n}\varphi(d)\,k^{n/d}$
+  \item \textbf{Inclusion--exclusion:}
+    $\left|\bigcup\right|=\displaystyle\sum_{\emptyset\ne S}(-1)^{|S|+1}\left|\bigcap S\right|$
+  \item \textbf{Multinomial:} $\dfrac{n!}{k_1!\,k_2!\cdots k_m!}$
+  \item \textbf{Cayley:} $n^{n-2}$ labeled trees; also forests with given roots; \quad $K_{a,b}$: $a^{b-1}b^{a-1}$ spanning trees
+  \item \textbf{Pr\"ufer:} a sequence of $n-2$ labels $\leftrightarrow$ a labeled tree; vertex $v$ appears $\deg(v)-1$ times
+  \item \textbf{Matrix-tree:} $\#\text{spanning trees}=\det(\text{Laplacian minus one row/column})$
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Sums}}
+\end{center}
+\begin{itemize}
+  \item $\displaystyle\sum_{i=1}^n i=\frac{n(n+1)}{2}$ \qquad
+        $\displaystyle\sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}{6}$ \qquad
+        $\displaystyle\sum_{i=1}^n i^3=\left(\frac{n(n+1)}{2}\right)^2$
+  \item \textbf{Geometric:} $\displaystyle\sum_{i=0}^{n}r^i=\frac{r^{n+1}-1}{r-1}$
+  \item \textbf{Fibonacci:}
+    \begin{itemize}
+      \item $F_{m+n}=F_mF_{n+1}+F_{m-1}F_n$
+      \item $\gcd(F_m,F_n)=F_{\gcd(m,n)}$
+      \item Cassini: $F_{n-1}F_{n+1}-F_n^2=(-1)^n$
+    \end{itemize}
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Number Theory}}
+\end{center}
+\begin{itemize}
+  \item $d(n)=\displaystyle\prod(a_i+1)$; \quad
+        $\sigma(n)=\displaystyle\prod\frac{p^{a+1}-1}{p-1}$; \quad
+        $\varphi(n)=n\displaystyle\prod\left(1-\frac1p\right)$
+  \item $\displaystyle\sum_{d\mid n}\varphi(d)=n$; \quad
+        $\displaystyle\sum_{d\mid n}\mu(d)=[n=1]$
+  \item \textbf{M\"obius inversion:}
+        $g(n)=\displaystyle\sum_{d\mid n}f(d)\iff f(n)=\sum_{d\mid n}\mu\!\left(\tfrac nd\right)g(d)$
+  \item \#coprime pairs $(i,j\le n)$: $\displaystyle\sum_d\mu(d)\left\lfloor\frac nd\right\rfloor^2$
+  \item $\displaystyle\sum_{i,j\le n}\gcd(i,j)=\sum_d\varphi(d)\left\lfloor\frac nd\right\rfloor^2$
+  \item $\displaystyle\sum_{i=1}^n\gcd(i,n)=\sum_{d\mid n}d\,\varphi\!\left(\tfrac nd\right)$
+  \item $\gcd(a,b)\cdot\lcm(a,b)=ab$; \quad $\gcd(a+mb,b)=\gcd(a,b)$; \quad
+        $\gcd(a,\lcm(b,c))=\lcm(\gcd(a,b),\gcd(a,c))$
+  \item $\gcd(A_l,\dots,A_r)=\gcd(A_l,\,A_{l+1}-A_l,\dots,A_r-A_{r-1})$
+  \item \textbf{Fermat:} $a^{p-1}\equiv1\pmod p$; \quad inverse: $a^{p-2}$; \quad
+        \textbf{Wilson:} $(p-1)!\equiv-1\pmod p$
+  \item \textbf{Euler:} $a^b\equiv a^{\,b\bmod\varphi(m)+\varphi(m)}\pmod m$ when $b\ge\log_2 m$
+  \item \textbf{Chicken McNugget} (coprime $a,b$): largest non-representable $=ab-a-b$
+  \item Primitive root exists for $1,2,4,p^k,2p^k$
+  \item \textbf{Max number of divisors:}
+    \begin{center}
+    \begin{tabular}{r|r|r}
+      Bound & Max $d(n)$ & Achieved at\\\hline
+      $10^4$  & 64     & 7560\\
+      $10^5$  & 128    & 83160\\
+      $10^6$  & 240    & 720720\\
+      $10^7$  & 448    & 8648640\\
+      $10^8$  & 768    & 73513440\\
+      $10^9$  & 1344   & 735134400\\
+      $10^{12}$ & 6720 & 963761198400\\
+      $10^{15}$ & 26880 & 866421317361600\\
+      $10^{18}$ & 103680 & 897612484786617600
+    \end{tabular}
+    \end{center}
+  \item \textbf{Prime counting} $\pi(x)$:
+    \begin{center}
+    \begin{tabular}{r|r}
+      $x$ & $\pi(x)$\\\hline
+      $10^3$ & 168\\
+      $10^4$ & 1229\\
+      $10^5$ & 9592\\
+      $10^6$ & 78498\\
+      $10^7$ & 664579\\
+      $10^8$ & 5761455\\
+      $10^9$ & 50847534\\
+      $10^{10}$ & 455052511\\
+      $10^{12}$ & 37607912018
+    \end{tabular}
+    \end{center}
+  \item $13!>2^{31}$; \quad $20!<2^{63}$ ($\approx2.4\times10^{18}$); \quad
+        $2^{31}=2147483648$; \quad $2^{63}\approx9.22\times10^{18}$; \quad $2^{61}-1$ is prime
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Geometry}}
+\end{center}
+\begin{itemize}
+  \item \textbf{Pick:} $A=I+\dfrac B2-1$
+  \item \textbf{Shoelace:} $2A=\displaystyle\sum_i \mathbf p_i\times\mathbf p_{i+1}$
+  \item \textbf{Heron:} $A=\sqrt{s(s-a)(s-b)(s-c)}$
+  \item Circumradius $R=\dfrac{abc}{4A}$; \quad inradius $r=\dfrac As$
+  \item \textbf{Euler} (planar, connected): $V-E+F=2$; with $c$ components: $V-E+F=1+c$
+  \item Polygon centroid: weighted by triangle areas
+  \item Rotation by angle $\alpha$: $(x,y)\mapsto(x\cos\alpha-y\sin\alpha,\;x\sin\alpha+y\cos\alpha)$
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Graph Theory}}
+\end{center}
+\begin{itemize}
+  \item \textbf{Hall:} a bipartite graph has a matching saturating $L$ iff $|N(S)|\ge|S|$ for all $S\subseteq L$
+  \item \textbf{K\"onig:} max matching $=$ min vertex cover (bipartite); max independent set $=V-{}$max matching
+  \item \textbf{Dilworth:} min chain cover of a poset $=$ max antichain; min vertex-disjoint path cover of a DAG $=n-{}$max matching
+  \item \textbf{Euler path:} undirected: 0 or 2 odd-degree vertices (edges connected); directed: $\text{out}-\text{in}=1$ at start, $\text{in}-\text{out}=1$ at end
+  \item Tree: $n-1$ edges; to make a tree 2-edge-connected add $\lceil \text{leaves}/2\rceil$ edges
+  \item Max flow $=$ min cut; bipartite matching $=$ flow; vertex capacities by splitting vertices
+  \item Orientations / tournaments etc.: Landau; Kirchhoff (matrix-tree) above
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Games}}
+\end{center}
+\begin{itemize}
+  \item \textbf{Sprague--Grundy:} $g(\text{state})=\operatorname{mex}\{g(\text{next})\}$; sum of games $=$ XOR of Grundy values; XOR $=0\Rightarrow$ losing for the mover
+  \item \textbf{Nim:} XOR of piles
+  \item \textbf{Mis\`ere Nim:} play as normal Nim unless all piles have size 1; then the first player wins iff the number of piles is even
+  \item \textbf{Staircase Nim} (move coins down one or more steps toward the ground): XOR of piles on \emph{odd} steps (ground $=0$)
+  \item Subtraction games / Wythoff (golden-ratio pairs) / Kayles: brute-force Grundy values and look for a period
+\end{itemize}
+
+%==================================================
+\begin{center}
+    \underline{\textbf{\large Miscellaneous}}
+\end{center}
+\begin{itemize}
+  \item \textbf{Josephus:} $J(n,k)=(J(n-1,k)+k)\bmod n$, $J(1)=0$ (0-indexed); \quad
+        $k=2$: $2\left(n-2^{\lfloor\log_2 n\rfloor}\right)+1$ (1-indexed)
+  \item $a+b=(a\oplus b)+2(a\mathbin{\&}b)$; \quad $a+b=(a\mid b)+(a\mathbin{\&}b)$; \quad
+        $a\oplus b=(a\mid b)-(a\mathbin{\&}b)$; \quad $n\bmod 2^i=n\mathbin{\&}(2^i-1)$
+  \item XOR of $0..n$:
+    $\begin{cases} n & n\bmod4=0\\ 1 & n\bmod4=1\\ n+1 & n\bmod4=2\\ 0 & n\bmod4=3\end{cases}$
+  \item Sum of XOR over all subsets $=(\text{OR of array})\cdot2^{n-1}$
+  \item Sum of OR over all subsets: per bit $b$ with $c_b$ elements having it: $2^b\left(2^n-2^{\,n-c_b}\right)$
+  \item Sum of AND over all subsets: per bit $b$: $2^b\left(2^{c_b}-1\right)$
+  \item \#subarrays with XOR $0$: count equal prefix XORs (include prefix $0$)
+  \item Max AND pair: greedy by bits from the high end (check that at least 2 numbers satisfy $(x\mathbin{\&}\text{mask})=\text{mask}$)
+  \item Max XOR subset: XOR basis \quad|\quad Min XOR pair: sort, check adjacent
+  \item Techniques: Floyd cycle detection, Kadane, two pointers, prefix sums, difference arrays, sweep line, binary lifting
+\end{itemize}
