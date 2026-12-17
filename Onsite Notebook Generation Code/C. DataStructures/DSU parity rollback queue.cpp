@@ -2,7 +2,7 @@ struct DSU { // plain DSU (path compression)
   vi p, siz;
   DSU(int n) : p(n + 1), siz(n + 1, 1) { iota(all(p), 0); }
   int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); }
-  bool unite(int a, int b) {                 // true if merged
+  bool unite(int a, int b) {// true if merged
     a = find(a); b = find(b); if (a == b) return 0;
     if (siz[a] < siz[b]) swap(a, b);
     p[b] = a; siz[a] += siz[b]; return 1;
@@ -10,7 +10,7 @@ struct DSU { // plain DSU (path compression)
 };
 
 struct RDSU { // rollback + parity (bipartite) DSU
-  vi p, siz, w;   // w[u] = parity of edge u -> p[u]
+  vi p, siz, w;// w[u] = parity of edge u -> p[u]
   vector<array<int, 3>> op; // {child root or -1, old w, old ok}
   bool ok = true; // false once an odd cycle exists
   RDSU(int n = 0) : p(n + 1), siz(n + 1, 1), w(n + 1) { iota(all(p), 0); }

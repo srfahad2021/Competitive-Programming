@@ -1,13 +1,6 @@
-\usepackage[margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{enumitem}
-\usepackage{array}
-
 \newcommand{\C}[2]{\binom{#1}{#2}}
 \newcommand{\lcm}{\operatorname{lcm}}
 \newcommand{\Fib}{\operatorname{Fib}}
-
-
 \begin{center}
     \underline{\textbf{\large Counting}}
 \end{center}
@@ -45,6 +38,48 @@
   \item \textbf{Cayley:} $n^{n-2}$ labeled trees; also forests with given roots; \quad $K_{a,b}$: $a^{b-1}b^{a-1}$ spanning trees
   \item \textbf{Pr\"ufer:} a sequence of $n-2$ labels $\leftrightarrow$ a labeled tree; vertex $v$ appears $\deg(v)-1$ times
   \item \textbf{Matrix-tree:} $\#\text{spanning trees}=\det(\text{Laplacian minus one row/column})$
+\end{itemize}
+
+\begin{center}
+    \underline{\textbf{\large Divisibility \& Tricks}}
+\end{center}
+\begin{itemize}
+  \item \textbf{Powers of 2 \& 5:} divisible by $2^k$ ($5^k$) iff last $k$ digits are divisible by $2^k$ ($5^k$)
+  \item \textbf{3 and 9:} divisible by $3$ ($9$) iff digit sum is divisible by $3$ ($9$); also $n \equiv \text{digit\_sum}(n) \pmod 9$
+  \item \textbf{11:} alternating digit sum ($d_0 - d_1 + d_2 - \dots$) is divisible by $11$
+  \item \textbf{6, 12, 15, 18:} split into coprime factors: $6=2\cdot 3$, $12=3\cdot 4$, $15=3\cdot 5$, $18=2\cdot 9$
+  \item \textbf{7, 11, 13 (3-digit blocks):} alternating sum of blocks of $3$ digits from right is divisible by $7, 11, 13$
+  \item \textbf{7 rule (last digit):} $10x + y$ divisible by $7 \iff x - 2y$ divisible by $7$
+  \item \textbf{37 and 101:} $10^3 \equiv 1 \pmod{37}$ (blocks of $3$ sum); $10^2 \equiv -1 \pmod{101}$ (alternating blocks of $2$)
+  \item \textbf{Base-$B$ divisibility:} $(B-1)$ works like $9$ (digit sum); $(B+1)$ works like $11$ (alternating digit sum)
+  \item \textbf{Trailing zeros of $n!$:} $\sum_{k \ge 1} \left\lfloor \frac{n}{5^k} \right\rfloor$
+\end{itemize}
+\begin{itemize}
+  \item \textbf{Reflexive \& Transitive:} $a \mid a$; \quad if $a \mid b$ and $b \mid c$, then $a \mid c$
+  \item \textbf{Linear combination:} if $a \mid x$ and $a \mid y$, then $a \mid (ux + vy)$ for all $u,v \in \mathbb{Z}$
+  \item \textbf{Shift / difference step:} $a \mid b \iff a \mid (b \pm ka)$ for any $k \in \mathbb{Z}$
+  \item \textbf{Antisymmetry ($a,b > 0$):} $a \mid b$ and $b \mid a \implies a = b$
+  \item \textbf{Scaling:} $a \mid b \iff ka \mid kb$ (for $k \ne 0$); \quad if $ca \mid b$, then $a \mid b$
+  \item \textbf{Coprime cancellation:} if $c \mid ab$ and $\gcd(a,c) = 1$, then $c \mid b$
+  \item \textbf{Prime power:} if $p$ is prime and $p \mid ab$, then $p \mid a$ or $p \mid b$; \quad if $p^k \mid a^m$, then $\lceil k/m \rceil \mid \text{...}$ (specifically $v_p(a^m) = m\,v_p(a)$)
+  \item \textbf{Magnitude bound:} if $a \mid b$ and $b \ne 0$, then $|a| \le |b|$ (if $a \mid b$ and $b = 0$, any $a \ne 0$ works)
+\end{itemize}
+\begin{itemize}
+  \item \textbf{B\'ezout:} $\min\{ax + by : x,y \in \mathbb{Z}\} = \gcd(a,b)$; $ax+by=c$ has integer solutions iff $\gcd(a,b)\mid c$
+  \item \textbf{Coprime GCD push:} if $\gcd(a,c)=1$, then $\gcd(ab,c)=\gcd(b,c)$
+  \item \textbf{Power difference GCD:} $\gcd(a^x - 1,\, a^y - 1) = a^{\gcd(x,y)} - 1$ for $a \ge 2,\; x,y \ge 1$
+  \item \textbf{Linear congruences:} $ax \equiv b \pmod m$ has $\gcd(a,m)$ solutions mod $m$ iff $g=\gcd(a,m)\mid b$; divide by $g$: $(a/g)x \equiv (b/g) \pmod{m/g}$
+  \item \textbf{CRT (pairwise coprime $m_i$):} unique solution modulo $M = \prod m_i$; for two congruences $x \equiv r_1 \pmod{m_1}$, $x \equiv r_2 \pmod{m_2}$, solvable iff $r_1 \equiv r_2 \pmod{\gcd(m_1,m_2)}$
+  \item \textbf{Mod subtraction \& division:} $((a-b)\bmod m + m)\bmod m$; $a/b \equiv a \cdot b^{-1} \pmod m$ (requires $\gcd(b,m)=1$; if $m$ is prime, $b^{-1} \equiv b^{m-2}$)
+\end{itemize}
+
+\begin{itemize}
+  \item \textbf{Legendre ($p$-adic valuation $v_p(n!)$):}
+        $v_p(n!) = \displaystyle\sum_{k \ge 1} \left\lfloor \frac{n}{p^k} \right\rfloor = \frac{n - s_p(n)}{p-1}$, where $s_p(n)$ is digit sum of $n$ in base $p$
+  \item \textbf{Valuation rules:} $v_p(ab)=v_p(a)+v_p(b)$; \quad $v_p(a+b)\ge \min(v_p(a),v_p(b))$ (equality if $v_p(a)\ne v_p(b)$)
+  \item \textbf{Sum of $k$-th powers of divisors:} $\sigma_k(n) = \displaystyle\prod_{i} \frac{p_i^{(a_i+1)k} - 1}{p_i^k - 1}$ ($\sigma_0 = d$, $\sigma_1 = \sigma$)
+  \item \textbf{Carmichael $\lambda(n)$ (smallest $d$ with $a^d \equiv 1 \pmod n$ for all $\gcd(a,n)=1$):}
+        $\lambda(p^a)=\varphi(p^a)$ for odd $p$ or $p^a\le 4$; $\lambda(2^a)=2^{a-2}$ for $a\ge 3$; $\lambda(\prod p_i^{a_i})=\lcm(\lambda(p_i^{a_i}))$
 \end{itemize}
 
 %==================================================
@@ -157,7 +192,13 @@
   \item \textbf{Sprague--Grundy:} $g(\text{state})=\operatorname{mex}\{g(\text{next})\}$; sum of games $=$ XOR of Grundy values; XOR $=0\Rightarrow$ losing for the mover
   \item \textbf{Nim:} XOR of piles
   \item \textbf{Mis\`ere Nim:} play as normal Nim unless all piles have size 1; then the first player wins iff the number of piles is even
+  \item \textbf{Bounded Nim} (take $1\dots k$ stones from one pile): XOR of $(a_i \bmod (k+1))$
+  \item \textbf{Moore's Nim / Nim-$k$} (take from up to $k$ piles per turn): losing iff for every bit, the sum of that bit across all piles is $\equiv 0 \pmod{k+1}$
+  \item \textbf{Poker Nim} (normal Nim + may also \emph{add} stones to a pile): same as normal Nim (XOR of piles)
   \item \textbf{Staircase Nim} (move coins down one or more steps toward the ground): XOR of piles on \emph{odd} steps (ground $=0$)
+  \item \textbf{Lasker's Nim} (take stones from one pile OR split it into 2 non-empty piles): $g(0)=0$; for $k\ge 0$, $g(4k+1)=4k+1$, $g(4k+2)=4k+2$, $g(4k+3)=4k+4$, $g(4k+4)=4k+3$
+  \item \textbf{Turning Turtles} (flip a head at $i$ to tail, optionally flip any coin at $j<i$): XOR of positions $i$ that are heads
+  \item \textbf{Green Hackenbush} (rooted tree, cut an edge and drop disconnected part): $g(u)=\bigoplus_{v\in\text{child}(u)}(g(v)+1)$
   \item Subtraction games / Wythoff (golden-ratio pairs) / Kayles: brute-force Grundy values and look for a period
 \end{itemize}
 

@@ -1,14 +1,14 @@
-const int NT = 2e5 + 5, LG = 18;             // LG: 2^LG > n
+const int NT = 2e5 + 5, LG = 18;// LG: 2^LG > n
 vi tg[NT]; int up[NT][LG], dep[NT], tin[NT], tout[NT], Tt;
 // Precomputes binary-lifting ancestors up[][], depths dep[], and Euler intervals [tin, tout) in O(n log n) total time.
-void dfs0(int u, int p) {                    // call dfs0(root, root)
+void dfs0(int u, int p) {// call dfs0(root, root)
   up[u][0] = p; tin[u] = Tt++;
   for (int k = 1; k < LG; k++) up[u][k] = up[up[u][k-1]][k-1];
   for (int v : tg[u]) if (v != p) { dep[v] = dep[u] + 1; dfs0(v, u); }
   tout[u] = Tt;
 }
 // Returns true if node a is an ancestor of node b in the rooted tree in O(1) time.
-bool anc(int a, int b) { return tin[a] <= tin[b] && tout[b] <= tout[a]; }   // a ancestor of b
+bool anc(int a, int b) { return tin[a] <= tin[b] && tout[b] <= tout[a]; }// a ancestor of b
 // Finds the lowest common ancestor of nodes a and b using binary lifting and ancestry checks in O(log n) time.
 int lca(int a, int b) {
   if (anc(a, b)) return a; if (anc(b, a)) return b;

@@ -33,7 +33,6 @@ struct Lazy { // range add, range sum, 0-indexed, [a,b]. For min/max: s[x]+=v, c
   // usage: build(a,1,0,n-1); upd(1,0,n-1,l,r,v); qry(1,0,n-1,l,r)
 };
 
-
 // Segment Tree by nahif
 struct Node {
   ll val, lazy;

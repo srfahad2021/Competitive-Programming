@@ -1,4 +1,4 @@
-template<class T> struct Sparse {            // static RMQ (min), 0-indexed, query [l,r]
+template<class T> struct Sparse {// static RMQ (min), 0-indexed, query [l,r]
   vector<vector<T>> t;
   Sparse(const vector<T> &a) {
     int n = a.size(), K = __lg(n) + 1; t.assign(K, a);

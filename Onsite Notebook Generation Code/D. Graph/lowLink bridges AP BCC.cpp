@@ -1,4 +1,6 @@
 // bridges, articulation points, vertex-BCCs. g[u] = {v, edge id}; ids 0..m-1 (multi-edge safe). call dfs(root,-1)
+// Computes discovery/low-link values, bridges, articulation points, and vertex-BCCs in O(V + E) total time.
+void dfs(int u, int pe) { ... }
 const int NL = 2e5 + 5;
 vector<pii> g[NL]; int tin_[NL], low_[NL], Tm; bool isAP[NL];
 vi bridges, stk; vector<vi> bcc;

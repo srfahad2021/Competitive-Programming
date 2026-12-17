@@ -6,7 +6,7 @@ void r1(int u, int p) {
   rsz[u] = 1; sd[u] = 0; down1[u] = down2[u] = 0;
   for (int v : rg[u]) if (v != p) {
     r1(v, u); rsz[u] += rsz[v]; sd[u] += sd[v] + rsz[v];
-    int d = down1[v] + 1;                    // top-two depths through children
+    int d = down1[v] + 1;// top-two depths through children
     if (d > down1[u]) down2[u] = down1[u], down1[u] = d; else if (d > down2[u]) down2[u] = d;
   }
 }

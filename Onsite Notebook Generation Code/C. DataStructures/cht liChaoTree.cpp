@@ -11,7 +11,7 @@ struct LiChao {
     if (md) swap(t[x].ln, nw);
     if (l == r || nw.c >= LCINF) return;
     if (lf != md) { int c = t[x].l; if (!c) { c = t.size(); t.emplace_back(); t[x].l = c; } add(c, l, m, nw); }
-    else          { int c = t[x].r; if (!c) { c = t.size(); t.emplace_back(); t[x].r = c; } add(c, m + 1, r, nw); }
+    else{ int c = t[x].r; if (!c) { c = t.size(); t.emplace_back(); t[x].r = c; } add(c, m + 1, r, nw); }
   }
   ll query(ll p) { return query(1, lo, hi, p); }
   ll query(int x, ll l, ll r, ll p) {

@@ -1,7 +1,7 @@
 // returns 0 = no solution, 1 = unique, 2 = infinite. a is n x (m+1), last column = rhs
 const double EPS = 1e-9;
 // solves n x m real linear system via Gauss-Jordan elimination with partial pivoting (0=none, 1=unique, 2=infinite)
-int gauss(vector<vector<double>> a, vector<double> &ans) {          // doubles
+int gauss(vector<vector<double>> a, vector<double> &ans) {// doubles
   int n = a.size(), m = a[0].size() - 1; vi where(m, -1);
   for (int col = 0, row = 0; col < m && row < n; col++) {
     int sel = row;

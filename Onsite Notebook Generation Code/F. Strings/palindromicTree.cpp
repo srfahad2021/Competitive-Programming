@@ -1,4 +1,4 @@
-struct PalTree {                             // eertree, lowercase. node 0: len -1 (odd root), node 1: len 0 (even root)
+struct PalTree {// eertree, lowercase. node 0: len -1 (odd root), node 1: len 0 (even root)
   vector<array<int,26>> nx; vi len, link; string s; int last;
   PalTree() { nx.assign(2, array<int,26>{}); len = {-1, 0}; link = {0, 0}; last = 1; }
   int getlink(int v) { while (1) { int i = sz(s) - 1; if (i - len[v] - 1 >= 0 && s[i - len[v] - 1] == s[i]) return v; v = link[v]; } }

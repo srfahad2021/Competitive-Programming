@@ -1,4 +1,4 @@
-struct SAM {                                 // lowercase letters; distinct substrings = sum(len[v]-len[link[v]])
+struct SAM {// lowercase letters; distinct substrings = sum(len[v]-len[link[v]])
   struct St { int len = 0, link = -1; array<int,26> nx; St() { nx.fill(-1); } };
   vector<St> st; int last = 0;
   SAM() { st.emplace_back(); }

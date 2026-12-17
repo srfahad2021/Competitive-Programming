@@ -1,4 +1,4 @@
-const int BSOS = 20;                         // f[mask] initially cnt of exact mask
+const int BSOS = 20;// f[mask] initially cnt of exact mask
 // sum over subsets: f[mask] = sum f[sub], sub subset of mask
 void sos_subset(vector<ll> &f, int B = BSOS) { for (int i = 0; i < B; i++) for (int m = 0; m < (1 << B); m++) if (m >> i & 1) f[m] += f[m ^ (1 << i)]; }
 // sum over supersets

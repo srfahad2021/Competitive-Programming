@@ -21,16 +21,16 @@ bool seg_inter(P a, P b, P c, P d) {         // closed segments intersect (touch
   if (o1 != o2 && o3 != o4) return 1;
   return (o1 == 0 && on_seg(c, a, b)) || (o2 == 0 && on_seg(d, a, b)) || (o3 == 0 && on_seg(a, c, d)) || (o4 == 0 && on_seg(b, c, d));
 }
-P line_inter(P a, P b, P c, P d) {           // lines ab and cd, must not be parallel
+P line_inter(P a, P b, P c, P d) {// lines ab and cd, must not be parallel
   ld t = (c - a).cross(d - c) / (b - a).cross(d - c); return a + (b - a) * t;
 }
-ld seg_dist(P p, P a, P b) {                 // point to segment
+ld seg_dist(P p, P a, P b) {// point to segment
   if (sgn((b - a).dot(p - a)) <= 0) return (p - a).abs();
   if (sgn((a - b).dot(p - b)) <= 0) return (p - b).abs();
   return fabsl((b - a).cross(p - a)) / (b - a).abs();
 }
 ld poly_area2(const vector<P> &p) { ld s = 0; int n = p.size(); for (int i = 0; i < n; i++) s += p[i].cross(p[(i+1)%n]); return s; }  // signed 2*area (ccw > 0)
-int in_poly(const vector<P> &p, P q) {       // 0 outside, 1 boundary, 2 inside (any simple polygon)
+int in_poly(const vector<P> &p, P q) {// 0 outside, 1 boundary, 2 inside (any simple polygon)
   int n = p.size(), c = 0;
   for (int i = 0; i < n; i++) {
     P a = p[i], b = p[(i+1)%n];
@@ -39,7 +39,7 @@ int in_poly(const vector<P> &p, P q) {       // 0 outside, 1 boundary, 2 inside 
   }
   return c ? 2 : 0;
 }
-ld closest_pair(vector<P> a) {               // sweep with set, O(n log n)
+ld closest_pair(vector<P> a) {// sweep with set, O(n log n)
   sort(all(a)); int n = a.size(); ld best = 1e30; set<pair<ld,ld>> s;   // (y,x)
   for (int i = 0, j = 0; i < n; i++) {
     ld d = sqrtl(best);

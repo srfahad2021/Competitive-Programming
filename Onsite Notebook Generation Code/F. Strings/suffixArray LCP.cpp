@@ -1,4 +1,4 @@
-vi suffix_array(string s) {                  // O(n log n), cyclic-shift doubling with sentinel
+vi suffix_array(string s) {// O(n log n), cyclic-shift doubling with sentinel
   s += char(0); int n = s.size();
   vi p(n), c(n), cnt(max(256, n), 0);
   for (int i = 0; i < n; i++) cnt[(unsigned char)s[i]]++;
@@ -20,7 +20,7 @@ vi suffix_array(string s) {                  // O(n log n), cyclic-shift doublin
     }
     c.swap(cn);
   }
-  p.erase(p.begin()); return p;              // p[i] = start of i-th smallest suffix
+  p.erase(p.begin()); return p;// p[i] = start of i-th smallest suffix
 }
 vi lcp_array(const string &s, const vi &sa) { // lcp[i] = LCP(sa[i], sa[i+1]), size n-1 (Kasai)
   int n = s.size(); vi rk(n), lcp(max(0, n - 1)); for (int i = 0; i < n; i++) rk[sa[i]] = i;
