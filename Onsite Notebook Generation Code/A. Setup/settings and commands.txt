@@ -4,4 +4,4 @@ Compile: g++ -std=c++17 -O2 -Wall -Wextra -Wshadow -Wno-unused-result -fsanitize
 Fast   : g++ -std=c++17 -O2 -static a.cpp -o x
 Run    : ./x < in.txt
 Stress : chmod +x stress.sh && ./stress.sh
-Only use freopen when the problem says so (never on ICPC onsite unless required).
+without freopen: g++ A.cpp -o a && ./a < in.txt > out.txt

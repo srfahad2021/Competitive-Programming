@@ -5,9 +5,11 @@ struct Sqrt {
     B = max(1, (int)sqrt(n)); int nb = (n + B - 1) / B; lz.assign(nb, 0); sorted_.resize(nb);
     for (int b = 0; b < nb; b++) rebuild(b);
   }
+  // Refreshes and sorts the elements belonging to block b.
   void rebuild(int b) {
     sorted_[b].assign(a.begin() + b * B, a.begin() + min(n, (b + 1) * B)); sort(all(sorted_[b]));
   }
+  // Adds v to range [l, r] using direct updates on edge blocks and lazy tags on full blocks.
   void add(int l, int r, ll v) {
     int bl = l / B, br = r / B;
     if (bl == br) { for (int i = l; i <= r; i++) a[i] += v; rebuild(bl); return; }
@@ -15,6 +17,7 @@ struct Sqrt {
     for (int i = br * B; i <= r; i++) a[i] += v; rebuild(br);
     for (int b = bl + 1; b < br; b++) lz[b] += v;
   }
+  // Counts elements in [l, r] with effective value at least x.
   int count_ge(int l, int r, ll x) {
     int bl = l / B, br = r / B, c = 0;
     if (bl == br) { for (int i = l; i <= r; i++) c += a[i] + lz[bl] >= x; return c; }

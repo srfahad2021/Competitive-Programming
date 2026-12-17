@@ -1,11 +1,13 @@
-struct MCMF {                                // SPFA based, supports negative costs (no negative cycles)
+struct MCMF {// SPFA based, supports negative costs (no negative cycles)
   struct E { int to; ll cap, cost; };
   vector<E> e; vector<vi> g; int n;
   MCMF(int n) : g(n), n(n) {}
+  // Adds a directed edge u -> v with capacity/cost and its reverse residual edge in O(1) amortized time.
   void add(int u, int v, ll cap, ll cost) {
     g[u].pb(e.size()); e.pb({v, cap, cost}); g[v].pb(e.size()); e.pb({u, 0, -cost});
   }
-  pll run(int s, int t, ll need = INF) {      // returns {flow, cost}; stops at `need` flow
+  // Repeatedly finds minimum-cost augmenting paths via SPFA and pushes flow in O(F * V * E) worst-case time (F = pushed flow).
+  pll run(int s, int t, ll need = INF) {// returns {flow, cost}; stops at `need` flow
     ll flow = 0, cost = 0;
     while (flow < need) {
       vector<ll> d(n, INF); vi inq(n), pe(n, -1); deque<int> q{s}; d[s] = 0;

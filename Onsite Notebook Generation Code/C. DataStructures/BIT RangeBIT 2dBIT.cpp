@@ -18,3 +18,19 @@ struct RangeBIT { // range add, range sum, 1-indexed
   ll pre(int i) { return a.sum(i) * i - b.sum(i); }
   ll sum(int l, int r) { return pre(r) - pre(l - 1); }
 };
+
+// 2D BIT
+const ll sz = 1040; ll fre[sz][sz], ar[sz][sz]; ll n;
+void update(ll x, ll y, ll val) {
+  ++x; ++y;
+  for(ll i=x; i<=n; i += (i&(-i))) for(ll j=y; j<=n ; j += (j&(-j))) fre[i][j] += val;
+}
+ll query(ll x, ll y) {
+  ++x; ++y; ll sum=0;
+  for(ll i=x; i>0; i -= (i&(-i))) for(ll j=y; j>0 ; j -= (j&(-j))) sum += fre[i][j];
+  return sum;
+}
+ll areaSum(ll x1, ll y1, ll x2, ll y2) {
+  ll ans = query(x2, y2) - query(x2, y1-1) - query(x1-1, y2) + query(x1-1, y1-1);
+  return ans;
+}
